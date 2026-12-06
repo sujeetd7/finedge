@@ -8,6 +8,10 @@ import { LoginPage } from './pages/auth/LoginPage'
 import { ResetPasswordPage } from './pages/auth/ResetPasswordPage'
 import { HomePage } from './pages/HomePage'
 import { PaymentsPage } from './pages/PaymentsPage'
+import { AccountOverviewPage } from './pages/AccountOverviewPage'
+import { AccountTransactionsPage } from './pages/AccountTransactionsPage'
+import { ArchitecturePage } from './pages/ArchitecturePage'
+import { FeatureStatusPage } from './pages/FeatureStatusPage'
 import { OperationsLayout } from './templates/OperationsLayout'
 
 export function AppRoutes() {
@@ -22,7 +26,11 @@ export function AppRoutes() {
         <Route element={<RequireAuth />}>
           <Route element={<OperationsLayout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/accounts" element={<AccountOverviewPage />} />
+            <Route path="/accounts/:accountId/transactions" element={<AccountTransactionsPage />} />
             <Route path="/payments" element={<PaymentsPage />} />
+            <Route path="/architecture" element={<ArchitecturePage />} />
+            <Route path="/features" element={<FeatureStatusPage />} />
           </Route>
         </Route>
         <Route path="*" element={<LoginPage />} />

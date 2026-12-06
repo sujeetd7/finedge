@@ -1,5 +1,5 @@
 export function getFieldErrors(
-  issues: readonly { path: readonly (string | number)[]; message: string }[],
+  issues: readonly { path: readonly PropertyKey[]; message: string }[],
 ): Record<string, string> {
   return issues.reduce<Record<string, string>>((errors, issue) => {
     const field = issue.path[0]

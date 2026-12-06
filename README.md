@@ -324,3 +324,27 @@ npm run dev
 npm run lint
 npm run build
 ```
+
+## Platform overview
+
+The protected `/architecture` and `/features` routes use the shared
+`usePlatformOverview` typed API from `@finedge/core`. Architecture provides
+C4 context, container, component, and code views; Feature status includes
+search validation, status filters, delivery progress, and evidence. The
+default provider returns synthetic sandbox data only. No customer screen,
+financial credentials, or live partner integration is included.
+
+## Account overview and transaction history
+
+**Status: IMPLEMENTED_NOT_VALIDATED.** Protected `/accounts` and
+`/accounts/:accountId/transactions` routes use the shared typed account API.
+The pages display per-currency balances, searchable/directional/date-filtered
+transaction history, bounded pagination, and accessible loading, empty,
+validation, retryable-error, and successful states. The default provider is
+synthetic; the versioned account read endpoints are contract-only in the
+backend, so no live balances or transactions are implied.
+
+Automated proof: `npm test` (37 tests), `npm run lint`, and `npm run build`.
+The local browser smoke test covered the overview-to-history route, search,
+date validation, and a 375px viewport without page-level horizontal overflow.
+Production-backend validation remains outstanding.

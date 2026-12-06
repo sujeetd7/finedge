@@ -10,7 +10,15 @@ export function OperationsLayout() {
   const firstNavigationLinkRef = useRef<HTMLAnchorElement>(null)
   const wasNavigationOpen = useRef(false)
   const { pathname } = useLocation()
-  const isPaymentsPage = pathname === '/payments'
+  const pageLabels: Record<string, string> = {
+    '/accounts': 'Accounts',
+    '/payments': 'Payments',
+    '/architecture': 'Architecture',
+    '/features': 'Feature status',
+  }
+  const currentPageLabel =
+    pathname.startsWith('/accounts/') ? 'Transaction history' : pageLabels[pathname] ?? 'Dashboard'
+  const isDashboardPage = pathname === '/'
 
   useEffect(() => {
     if (!isNavigationOpen) {
@@ -91,6 +99,18 @@ export function OperationsLayout() {
               Dashboard
             </NavLink>
             <NavLink
+              to="/accounts"
+              className={({ isActive }) =>
+                `navigation-link${isActive ? ' navigation-link--active' : ''}`
+              }
+              onClick={closeNavigation}
+            >
+              <span className="navigation-link__icon" aria-hidden="true">
+                ◉
+              </span>
+              Accounts
+            </NavLink>
+            <NavLink
               to="/payments"
               className={({ isActive }) =>
                 `navigation-link${isActive ? ' navigation-link--active' : ''}`
@@ -101,6 +121,30 @@ export function OperationsLayout() {
                 ⇄
               </span>
               Payments
+            </NavLink>
+            <NavLink
+              to="/architecture"
+              className={({ isActive }) =>
+                `navigation-link${isActive ? ' navigation-link--active' : ''}`
+              }
+              onClick={closeNavigation}
+            >
+              <span className="navigation-link__icon" aria-hidden="true">
+                ◈
+              </span>
+              Architecture
+            </NavLink>
+            <NavLink
+              to="/features"
+              className={({ isActive }) =>
+                `navigation-link${isActive ? ' navigation-link--active' : ''}`
+              }
+              onClick={closeNavigation}
+            >
+              <span className="navigation-link__icon" aria-hidden="true">
+                ◉
+              </span>
+              Feature status
             </NavLink>
           </nav>
           <p className="sidebar__footer">Sandbox · No real transactions</p>
@@ -121,14 +165,14 @@ export function OperationsLayout() {
             </button>
             <nav className="breadcrumbs" aria-label="Breadcrumb">
               <ol>
-                {isPaymentsPage && (
+                {!isDashboardPage && (
                   <li>
                     <Link to="/">Dashboard</Link>
                     <span aria-hidden="true">/</span>
                   </li>
                 )}
                 <li aria-current="page">
-                  {isPaymentsPage ? 'Payments' : 'Dashboard'}
+                  {currentPageLabel}
                 </li>
               </ol>
             </nav>

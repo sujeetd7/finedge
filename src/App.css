@@ -1095,6 +1095,10 @@
 }
 
 @media (max-width: 420px) {
+  .breadcrumbs li:not([aria-current='page']) {
+    display: none;
+  }
+
   .environment-badge {
     padding: 5px 8px;
     font-size: 0.68rem;
